@@ -13,7 +13,7 @@ T = TypeVar("T", bound="GcpEnvironmentConfig")
 class GcpAcceleratorConfig(BaseModel):
     """
     Description of a GPU accelerator to attach to a machine. Accelerator type and count
-    must be compatabile with the machine type.
+    must be compatible with the machine type.
     See https://cloud.google.com/vertex-ai/docs/training/configure-compute#accelerators
     for valid machine_type, accelerator_type and count combinations.
     count: int = 1
@@ -44,7 +44,7 @@ class GcpMachineConfig(BaseModel):
         See https://cloud.google.com/vertex-ai/docs/training/configure-compute#machine-types
         https://cloud.google.com/compute/docs/machine-resource#recommendations_for_machine_types
     count: int = 1
-        The number of machines of to provision in this node pool.
+        The number of machines to provision in this node pool.
     min_replica_count: Optional[int] = None
         The minimum number of replicas to provision for this node pool. Only relevant for creating
         persistent resources
@@ -128,7 +128,7 @@ class GcpResource(BaseModel):
         A config describing the chief worker pool.
     workers: Optional[GCPMachineConfig] = None
         The machine type of the worker machines.
-    envrionment: Optional[GCPEnvironmentConfig] = None
+    environment: Optional[GCPEnvironmentConfig] = None
         The GCP environment in which to run the job. If none, the environment will be
         inferred from the current Prefect context.
     persistent_resource_id: Optional[str] = None

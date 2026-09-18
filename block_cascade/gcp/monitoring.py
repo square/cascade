@@ -28,7 +28,7 @@ class GcpMetrics(Enum):
 
         Args:
             delta (int): amount of time (in seconds) in the past to subtract
-            from the current time,this is adjusted based on metric type as each
+            from the current time, this is adjusted based on metric type as each
             metric is updated at different intervals
             see: https://cloud.google.com/monitoring/api/metrics_gcp#gcp-serviceruntime
 
@@ -211,14 +211,14 @@ async def log_quotas_for_resource(resource: GcpResource) -> None:
 
     resources_by_quota_metric = _get_resources_by_metric(resource)
 
-    for quota_metric_suffix, num_resouces in resources_by_quota_metric.items():
+    for quota_metric_suffix, num_resources in resources_by_quota_metric.items():
         # create string of resource for logging
         metric_str = quota_metric_suffix
         if metric_str[-1] == "s":
             metric_str = metric_str[:-1]
 
         resource_log_str = (
-            f"VertexJob will consume {num_resouces} {metric_str} resources."
+            f"VertexJob will consume {num_resources} {metric_str} resources."
         )
 
         # get quota limits

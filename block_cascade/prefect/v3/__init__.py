@@ -41,7 +41,7 @@ def get_from_prefect_context(attr: str, default: str = "") -> str:
         return str(getattr(task_context.task_run, "name", default))
     if attr == "task_run_id":
         return str(getattr(task_context.task_run, "id", default))
-    raise RuntimeError("Unsupported attribute: {attr}.")
+    raise RuntimeError(f"Unsupported attribute: {attr}.")
 
 
 def get_current_deployment() -> Optional[DeploymentResponse]:

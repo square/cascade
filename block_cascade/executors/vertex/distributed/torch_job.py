@@ -110,7 +110,7 @@ class TorchJob(DistributedJobBase):
     def _run(self) -> None:
         """
         Optionally load input data from GCS and then launch the torch run
-        utility to run training training.
+        utility to run training.
 
         There is no switch logic for chief/master and worker nodes:
         this function is run on each training node, then the torchrun utility
