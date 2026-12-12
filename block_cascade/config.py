@@ -26,10 +26,10 @@ def _merge(a: dict, b: dict) -> dict:
     Deep merges two dictionaries with values in b
     overriding values in a (if present).
 
-    e.g. _merge({"hello": "world}, {"hello", "goodbye"}) -> {"hello": "goodbye"}
+    e.g. _merge({"hello": "world"}, {"hello", "goodbye"}) -> {"hello": "goodbye"}
 
     This function is focused primarily at merging the values of nested dictionaries
-    with all other types being simply overriden if keys are found in both input
+    with all other types being simply overridden if keys are found in both input
     dictionaries.
     """
     merged = {}

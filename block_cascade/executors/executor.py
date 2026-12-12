@@ -12,9 +12,9 @@ OUTPUT_FILENAME = "output.pkl"
 
 class Executor(abc.ABC):
     """
-    Base class for an executor, which is the interface to run a function on some arbitraty resource.
+    Base class for an executor, which is the interface to run a function on some arbitrary resource.
     The main entry point for an executor is to call the run() method.
-    A typical lifecyele for an executor is
+    A typical lifecycle for an executor is
     1. Create an instance of the executor
     2. Call the run() method, which calls the _run() method, which in turn calls _stage() and _start()
     and returns the result of the function by loading it from the output filepath and unpickling it.
